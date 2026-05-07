@@ -1,0 +1,106 @@
+{
+  "logo_url": "/static/uploads/logos/logo_20260504_132046_WhatsApp_Image_2026-05-04_at_11.44.18_AM.jpeg",
+  "hero_image": "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?w=600&auto=format",
+  "slides": [
+    {
+      "id": 1,
+      "image_url": "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1200&auto=format",
+      "title": "Professional Home Nursing",
+      "description": "24/7 skilled nurses at your doorstep",
+      "button_text": "Book Now",
+      "button_link": "#contact"
+    },
+    {
+      "id": 2,
+      "image_url": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1200&auto=format",
+      "title": "Elderly Care with Love",
+      "description": "Compassionate caregivers for your loved ones",
+      "button_text": "Learn More",
+      "button_link": "#services"
+    }
+  ],
+  "services": [
+    {
+      "title": "Personal Care Assistance",
+      "description": "Bathing, grooming, daily routines",
+      "icon": "fa-hand-holding-heart",
+      "image_url": ""
+    },
+    {
+      "title": "Elderly Companion Care",
+      "description": "Engaging activities & medication reminders",
+      "icon": "fa-heart",
+      "image_url": ""
+    },
+    {
+      "title": "24/7 Critical Nursing",
+      "description": "Post-surgery, ICU at home",
+      "icon": "fa-procedures",
+      "image_url": ""
+    },
+    {
+      "title": "Physiotherapy at Home",
+      "description": "Mobility & pain management",
+      "icon": "fa-walking",
+      "image_url": ""
+    }
+  ],
+  "pricing": [
+    {
+      "category": "basic",
+      "duration": "12 Hours",
+      "price": 16000,
+      "features": "Day shift"
+    },
+    {
+      "category": "basic",
+      "duration": "24 Hours",
+      "price": 20000,
+      "features": "Full day"
+    },
+    {
+      "category": "advanced",
+      "duration": "12 Hours",
+      "price": 19000,
+      "features": "Advanced care"
+    },
+    {
+      "category": "advanced",
+      "duration": "24 Hours",
+      "price": 25000,
+      "features": "Full day advanced"
+    },
+    {
+      "category": "nursing",
+      "duration": "Monthly",
+      "price": 30000,
+      "features": "Full month nursing care"
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Meera Sharma",
+      "location": "Dharampeth, Nagpur",
+      "message": "Wonderful nurse for post-op care.",
+      "rating": 5
+    },
+    {
+      "name": "Rajesh Gupta",
+      "location": "Civil Lines",
+      "message": "Excellent service, punctual and skilled.",
+      "rating": 5
+    },
+    {
+      "name": "Sunita Deshmukh",
+      "location": "Manish Nagar",
+      "message": "Transparent pricing, great care.",
+      "rating": 5
+    },
+    {
+      "name": "suraj kachate",
+      "location": "nagpur",
+      "message": "this is wonderfull services",
+      "rating": 5
+    }
+  ]
+}

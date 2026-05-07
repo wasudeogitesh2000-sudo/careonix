@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Careonix | Premium Home Nursing & Caregiver Services Nagpur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        :root {
+            --navy: #0B1F3A;
+            --blue: #1362C6;
+            --blue-light: #3B82F6;
+            --teal: #0EA5A0;
+            --mint: #D4F5F3;
+            --cream: #F7F9FC;
+            --white: #FFFFFF;
+            --text: #1A2B42;
+            --muted: #64748B;
+            --border: rgba(19,98,198,0.1);
+            --gold: #F59E0B;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'DM Sans', sans-serif; color: var(--text); background: #fff; overflow-x: hidden; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+
+        /* ---- PRELOADER ---- */
+        #preloader {
+            position: fixed; inset: 0; background: var(--navy); z-index: 99999;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+            transition: opacity 0.6s ease;
+        }
+        .pre-logo { font-family: 'Playfair Display', serif; font-size: 2.8rem; color: #fff; letter-spacing: -1px; }
+        .pre-logo span { color: var(--teal); }
+        .pre-bar { width: 200px; height: 3px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+        .pre-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--blue-light)); border-radius: 3px; animation: prefill 1.2s ease forwards; }
+        @keyframes prefill { from { width: 0; } to { width: 100%; } }
+
+        /* ---- NAVBAR ---- */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 0; transition: all 0.4s ease;
+        }
+        .navbar-inner {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 20px 40px;
+            background: rgba(11,31,58,0.0);
+            backdrop-filter: blur(0px);
+            transition: all 0.4s ease;
+            max-width: 100%;
+        }
+        .navbar.scrolled .navbar-inner {
+            background: rgba(11,31,58,0.97);
+            backdrop-filter: blur(20px);
+            padding: 14px 40px;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.2);
+        }
+        .logo-wrap { display: flex; flex-direction: column; }
+        .logo-name { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 700; color: #fff; line-height: 1; letter-spacing: -0.5px; }
+        .logo-name span { color: var(--teal); }
+        .logo-tag { font-size: 0.62rem; color: rgba(255,255,255,0.55); letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { font-size: 0.9rem; font-weight: 500; color: rgba(255,255,255,0.85); text-decoration: none; transition: color 0.2s; letter-spacing: 0.3px; }
+        .nav-links a:hover { color: var(--teal); }
+        .nav-book { background: var(--teal) !important; color: #fff !important; padding: 10px 24px; border-radius: 60px; font-weight: 600 !important; transition: all 0.3s !important; }
+        .nav-book:hover { background: #0cbebc !important; transform: translateY(-1px); box-shadow: 0 8px 20px rgba(14,165,160,0.35) !important; }
+        .menu-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+
+        /* ---- HERO SLIDER ---- */
+        .hero-section { width: 100%; height: 100vh; position: relative; overflow: hidden; }
+        .hero-section .swiper, .hero-section .swiper-wrapper, .hero-section .swiper-slide { height: 100%; }
+        .swiper-slide {
+            position: relative; background-size: cover; background-position: center;
+            display: flex; align-items: center;
+        }
+        .slide-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(105deg, rgba(11,31,58,0.88) 0%, rgba(11,31,58,0.4) 60%, rgba(14,165,160,0.15) 100%);
+        }
+        .slide-content {
+            position: relative; z-index: 2; padding: 0 80px;
+            max-width: 700px; animation: slideIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .slide-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(14,165,160,0.2); border: 1px solid rgba(14,165,160,0.4);
+            color: var(--teal); padding: 6px 16px; border-radius: 60px;
+            font-size: 0.75rem; font-weight: 600; letter-spacing: 1px;
+            text-transform: uppercase; margin-bottom: 1.5rem;
+            backdrop-filter: blur(8px);
+        }
+        .slide-content h1 { font-family: 'Playfair Display', serif; font-size: 4rem; color: #fff; line-height: 1.1; margin-bottom: 1.2rem; }
+        .slide-content p { font-size: 1.15rem; color: rgba(255,255,255,0.78); margin-bottom: 2rem; line-height: 1.6; }
+        .slide-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+        .slide-btn-primary {
+            background: var(--teal); color: #fff; padding: 14px 32px;
+            border-radius: 60px; text-decoration: none; font-weight: 600; font-size: 0.95rem;
+            transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px;
+        }
+        .slide-btn-primary:hover { background: #0cbebc; transform: translateY(-2px); box-shadow: 0 10px 28px rgba(14,165,160,0.4); }
+        .slide-btn-outline {
+            background: transparent; color: #fff; padding: 14px 32px;
+            border-radius: 60px; text-decoration: none; font-weight: 600; font-size: 0.95rem;
+            border: 1.5px solid rgba(255,255,255,0.4); transition: all 0.3s;
+        }
+        .slide-btn-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.7); }
+        .swiper-pagination-bullet { background: #fff; opacity: 0.4; width: 8px; height: 8px; }
+        .swiper-pagination-bullet-active { background: var(--teal); opacity: 1; width: 28px; border-radius: 4px; transition: width 0.3s; }
+        .swiper-button-next, .swiper-button-prev { color: #fff; background: rgba(255,255,255,0.1); width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(8px); }
+        .swiper-button-next:after, .swiper-button-prev:after { font-size: 1rem; }
+        .hero-scroll { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(255,255,255,0.6); font-size: 0.75rem; letter-spacing: 1px; animation: bounce 2s infinite; }
+        .hero-scroll span { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--teal), transparent); }
+        @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+
+        /* ---- TRUST STRIP ---- */
+        .trust-strip { background: var(--navy); padding: 20px 0; }
+        .trust-items { display: flex; align-items: center; justify-content: center; gap: 3rem; flex-wrap: wrap; }
+        .trust-item { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,0.75); font-size: 0.9rem; font-weight: 500; }
+        .trust-item i { color: var(--teal); font-size: 1.1rem; }
+        .trust-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.15); }
+
+        /* ---- SECTION COMMON ---- */
+        section { padding: 100px 0; }
+        .section-label { display: inline-flex; align-items: center; gap: 8px; color: var(--teal); font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
+        .section-label::before { content: ''; width: 24px; height: 2px; background: var(--teal); }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 2.6rem; color: var(--navy); line-height: 1.15; margin-bottom: 1rem; }
+        .section-sub { color: var(--muted); font-size: 1.05rem; line-height: 1.6; max-width: 560px; }
+        .text-center { text-align: center; }
+        .text-center .section-sub { margin: 0 auto; }
+        .text-center .section-label { justify-content: center; }
+
+        /* ---- ABOUT ---- */
+        .about-section { background: var(--cream); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .about-img-wrap { position: relative; }
+        .about-img-wrap img { width: 100%; border-radius: 24px; object-fit: cover; height: 520px; }
+        .about-badge-float {
+            position: absolute; bottom: -24px; right: -24px;
+            background: var(--navy); color: #fff; border-radius: 20px; padding: 24px 28px;
+            text-align: center; box-shadow: 0 20px 40px rgba(11,31,58,0.25);
+        }
+        .about-badge-float .big-num { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; color: var(--teal); line-height: 1; }
+        .about-badge-float .label { font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-top: 4px; }
+        .about-content { padding-left: 20px; }
+        .about-content p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; font-size: 1rem; }
+        .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 2.5rem; }
+        .stat-box { background: #fff; border-radius: 18px; padding: 20px; text-align: center; border: 1px solid var(--border); transition: all 0.3s; }
+        .stat-box:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(19,98,198,0.1); }
+        .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--blue); }
+        .stat-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 4px; font-weight: 500; }
+
+        /* ---- SERVICES ---- */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; margin-top: 3rem; }
+        .service-card {
+            background: #fff; border-radius: 24px; padding: 36px 28px;
+            border: 1px solid var(--border); transition: all 0.4s cubic-bezier(0.22,1,0.36,1);
+            position: relative; overflow: hidden;
+        }
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--teal), var(--blue));
+            transform: scaleX(0); transition: transform 0.4s; transform-origin: left;
+        }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 32px 64px rgba(19,98,198,0.12); }
+        .svc-icon {
+            width: 64px; height: 64px; border-radius: 18px;
+            background: linear-gradient(135deg, var(--mint), #E0F2FE);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem; color: var(--teal); margin-bottom: 1.5rem;
+        }
+        .service-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.6rem; }
+        .service-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+        /* ---- WHY CHOOSE ---- */
+        .why-section { background: var(--navy); }
+        .why-section .section-title { color: #fff; }
+        .why-section .section-sub { color: rgba(255,255,255,0.6); }
+        .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; margin-top: 3.5rem; }
+        .why-card {
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 24px; padding: 32px 24px; transition: all 0.4s; text-align: center;
+            backdrop-filter: blur(8px);
+        }
+        .why-card:hover { background: rgba(14,165,160,0.15); border-color: rgba(14,165,160,0.4); transform: translateY(-6px); }
+        .why-icon { font-size: 2.2rem; color: var(--teal); margin-bottom: 1.2rem; }
+        .why-card h3 { font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem; }
+        .why-card p { font-size: 0.87rem; color: rgba(255,255,255,0.55); line-height: 1.5; }
+
+        /* ---- PRICING ---- */
+        .pricing-section { background: var(--cream); }
+        .pricing-flex { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; margin-top: 3.5rem; }
+        .pricing-card {
+            background: #fff; border-radius: 28px; padding: 40px 32px;
+            flex: 1; min-width: 280px; max-width: 380px;
+            border: 1.5px solid var(--border); transition: all 0.4s;
+            position: relative; overflow: hidden;
+        }
+        .pricing-card.featured { background: var(--navy); border-color: transparent; }
+        .pricing-card.featured .pc-cat, .pricing-card.featured h3, .pricing-card.featured .price-item strong { color: #fff; }
+        .pricing-card.featured .price-item { border-color: rgba(255,255,255,0.1); }
+        .pricing-card.featured .price-item span { color: var(--teal); }
+        .pricing-card.featured small { color: rgba(255,255,255,0.5); }
+        .pricing-card:hover:not(.featured) { transform: translateY(-8px); box-shadow: 0 32px 60px rgba(19,98,198,0.12); }
+        .pricing-card.featured:hover { transform: translateY(-8px); box-shadow: 0 32px 60px rgba(11,31,58,0.35); }
+        .pc-ribbon {
+            position: absolute; top: 20px; right: -28px;
+            background: var(--gold); color: var(--navy); font-size: 0.7rem; font-weight: 700;
+            padding: 4px 40px; transform: rotate(35deg); letter-spacing: 0.5px;
+        }
+        .pc-cat { font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+        .pricing-card h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--navy); margin-bottom: 1.5rem; }
+        .price-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
+        .price-item strong { font-size: 1rem; color: var(--text); font-weight: 600; }
+        .price-item span { font-size: 1.1rem; font-weight: 700; color: var(--blue); }
+        .price-item small { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+        .custom-note {
+            margin-top: 2.5rem; background: linear-gradient(135deg, var(--mint), #E0F2FE);
+            border-radius: 18px; padding: 20px 28px; display: flex; align-items: center; gap: 12px;
+            font-weight: 500; color: var(--navy); font-size: 0.9rem;
+        }
+        .custom-note i { color: var(--teal); font-size: 1.4rem; flex-shrink: 0; }
+
+        /* ---- TESTIMONIALS ---- */
+        .testimonials-section { background: #fff; }
+        .testimonial-card {
+            background: var(--cream); border-radius: 24px; padding: 36px 32px;
+            border: 1px solid var(--border); text-align: left; margin: 8px;
+        }
+        .t-quote { font-size: 2.5rem; color: var(--teal); opacity: 0.3; line-height: 1; margin-bottom: 1rem; font-family: 'Playfair Display', serif; }
+        .testimonial-card p { color: var(--muted); line-height: 1.7; font-size: 0.95rem; margin-bottom: 1.5rem; font-style: italic; }
+        .t-footer { display: flex; align-items: center; justify-content: space-between; }
+        .t-author strong { display: block; font-weight: 700; color: var(--navy); font-size: 0.95rem; }
+        .t-author span { font-size: 0.8rem; color: var(--muted); }
+        .t-stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; }
+
+        /* ---- CONTACT ---- */
+        .contact-section { background: var(--cream); }
+        .contact-wrapper {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+            background: #fff; border-radius: 36px; padding: 60px;
+            box-shadow: 0 40px 80px rgba(19,98,198,0.08); border: 1px solid var(--border);
+        }
+        .contact-info h2 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--navy); margin-bottom: 0.8rem; }
+        .contact-info > p { color: var(--muted); line-height: 1.7; margin-bottom: 2rem; }
+        .c-detail { display: flex; align-items: center; gap: 16px; margin-bottom: 1.5rem; }
+        .c-icon { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--mint), #E0F2FE); display: flex; align-items: center; justify-content: center; color: var(--teal); font-size: 1.1rem; flex-shrink: 0; }
+        .c-detail strong { display: block; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+        .c-detail a, .c-detail span { color: var(--navy); font-weight: 600; text-decoration: none; font-size: 0.95rem; }
+        .c-detail a:hover { color: var(--blue); }
+        .contact-form h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--navy); margin-bottom: 1.5rem; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 14px 20px; border-radius: 14px;
+            border: 1.5px solid #E2E8F0; font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem; background: var(--cream); color: var(--text);
+            transition: all 0.2s; resize: none;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none; border-color: var(--teal);
+            box-shadow: 0 0 0 4px rgba(14,165,160,0.1); background: #fff;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--teal), var(--blue));
+            color: #fff; padding: 15px 36px; border-radius: 60px; border: none;
+            cursor: pointer; font-family: 'DM Sans', sans-serif; font-weight: 700;
+            font-size: 0.95rem; width: 100%; transition: all 0.3s;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(14,165,160,0.35); }
+
+        /* ---- FOOTER ---- */
+        footer { background: var(--navy); padding: 80px 0 30px; }
+        .footer-grid { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1.2fr; gap: 48px; margin-bottom: 60px; }
+        .footer-logo { font-family: 'Playfair Display', serif; font-size: 2rem; color: #fff; margin-bottom: 12px; }
+        .footer-logo span { color: var(--teal); }
+        .footer-desc { color: rgba(255,255,255,0.5); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.5rem; }
+        .social-row { display: flex; gap: 12px; }
+        .social-btn { width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.6); font-size: 1rem; text-decoration: none; transition: all 0.3s; border: 1px solid rgba(255,255,255,0.1); }
+        .social-btn:hover { background: var(--teal); color: #fff; border-color: var(--teal); transform: translateY(-2px); }
+        .footer-col h4 { color: #fff; font-weight: 700; margin-bottom: 1.5rem; font-size: 0.95rem; letter-spacing: 0.5px; }
+        .footer-col a { color: rgba(255,255,255,0.5); text-decoration: none; display: block; margin-bottom: 0.6rem; font-size: 0.88rem; transition: all 0.2s; }
+        .footer-col a:hover { color: var(--teal); transform: translateX(4px); }
+        .footer-col p { color: rgba(255,255,255,0.5); font-size: 0.88rem; line-height: 1.7; }
+        .footer-col p i { color: var(--teal); margin-right: 6px; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+        .footer-bottom p { color: rgba(255,255,255,0.35); font-size: 0.82rem; }
+        .footer-bottom a { color: var(--teal); text-decoration: none; }
+
+        /* ---- FLOATING BUTTONS ---- */
+        .fab-group { position: fixed; bottom: 28px; right: 28px; display: flex; flex-direction: column; gap: 12px; z-index: 500; }
+        .fab { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #fff; text-decoration: none; transition: all 0.3s; box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+        .fab-wa { background: #25D366; }
+        .fab-call { background: var(--blue); }
+        .fab:hover { transform: scale(1.1) translateY(-2px); box-shadow: 0 16px 32px rgba(0,0,0,0.25); }
+        .fab-label { position: absolute; right: 68px; background: var(--navy); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 500; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+        .fab:hover .fab-label { opacity: 1; }
+
+        /* ---- MODAL ---- */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(11,31,58,0.7); backdrop-filter: blur(8px); z-index: 9000; align-items: center; justify-content: center; padding: 20px; }
+        .modal.open { display: flex; }
+        .modal-box {
+            background: #fff; border-radius: 32px; padding: 48px; max-width: 480px; width: 100%;
+            animation: modalPop 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes modalPop { from { opacity: 0; transform: scale(0.9) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.8rem; }
+        .modal-header h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--navy); }
+        .modal-close { width: 36px; height: 36px; border-radius: 50%; border: none; background: var(--cream); cursor: pointer; font-size: 1.2rem; color: var(--muted); display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+        .modal-close:hover { background: #fee2e2; color: #dc2626; }
+
+        /* ---- TOAST ---- */
+        .toast {
+            position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px);
+            background: var(--navy); color: #fff; padding: 14px 28px; border-radius: 60px;
+            font-size: 0.9rem; font-weight: 500; z-index: 9999; opacity: 0; pointer-events: none;
+            transition: all 0.4s; display: flex; align-items: center; gap: 10px;
+            box-shadow: 0 12px 32px rgba(11,31,58,0.3);
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .toast i { color: var(--teal); }
+
+        /* ---- MOBILE ---- */
+        @media (max-width: 1024px) {
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .about-badge-float { bottom: -16px; right: -16px; }
+            .contact-wrapper { grid-template-columns: 1fr; gap: 40px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+        }
+        @media (max-width: 768px) {
+            .container { padding: 0 20px; }
+            .navbar-inner { padding: 16px 20px; }
+            .navbar.scrolled .navbar-inner { padding: 12px 20px; }
+            .nav-links { display: none; flex-direction: column; position: fixed; inset: 0; background: rgba(11,31,58,0.98); backdrop-filter: blur(20px); align-items: center; justify-content: center; gap: 2rem; z-index: 900; }
+            .nav-links.open { display: flex; }
+            .nav-links a { font-size: 1.3rem; }
+            .menu-toggle { display: block; z-index: 950; position: relative; }
+            .slide-content { padding: 0 32px; }
+            .slide-content h1 { font-size: 2.4rem; }
+            .section-title { font-size: 2rem; }
+            section { padding: 70px 0; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .contact-wrapper { padding: 32px 24px; }
+            .stats-row { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        /* ---- SCROLL ANIMATIONS ---- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+    </style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="preloader">
+    <div class="pre-logo">Care<span>onix</span></div>
+    <div class="pre-bar"><div class="pre-fill"></div></div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+        <div class="logo-wrap">
+            <div class="logo-name">
+                {% if logo_url %}<img src="{{ logo_url }}" alt="Careonix" style="height:42px;">
+                {% else %}Care<span>onix</span>{% endif %}
+            </div>
+            <div class="logo-tag">Strength in Care · Trust In Service</div>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#testimonials">Reviews</a>
+            <a href="#contact">Contact</a>
+            <a href="#" class="nav-book" id="bookNav"><i class="fas fa-calendar-check"></i> Book Now</a>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+            <i class="fas fa-bars" id="menuIcon"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- Hero Slider -->
+<section id="home" class="hero-section">
+    <div class="swiper heroSwiper">
+        <div class="swiper-wrapper" id="sliderWrapper"></div>
+        <div class="swiper-pagination" style="bottom:80px;"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+    <div class="hero-scroll">SCROLL<span></span></div>
+</section>
+
+<!-- Trust Strip -->
+<div class="trust-strip">
+    <div class="container">
+        <div class="trust-items">
+            <div class="trust-item"><i class="fas fa-shield-alt"></i> Background Verified Staff</div>
+            <div class="trust-divider"></div>
+            <div class="trust-item"><i class="fas fa-clock"></i> 24/7 Emergency Support</div>
+            <div class="trust-divider"></div>
+            <div class="trust-item"><i class="fas fa-star"></i> 98% Satisfaction Rate</div>
+            <div class="trust-divider"></div>
+            <div class="trust-item"><i class="fas fa-home"></i> Home-Based Premium Care</div>
+            <div class="trust-divider"></div>
+            <div class="trust-item"><i class="fas fa-users"></i> 500+ Happy Families</div>
+        </div>
+    </div>
+</div>
+
+<!-- About -->
+<section id="about" class="about-section">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-img-wrap reveal">
+                <img src="{{ hero_image if hero_image else 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?w=800&auto=format' }}" alt="Careonix Caregiver">
+                <div class="about-badge-float">
+                    <div class="big-num">500+</div>
+                    <div class="label">Families Served</div>
+                </div>
+            </div>
+            <div class="about-content">
+                <div class="section-label reveal">About Careonix</div>
+                <h2 class="section-title reveal reveal-delay-1">Compassionate Care,<br>Delivered at Home</h2>
+                <p class="reveal reveal-delay-2">Careonix is a trusted provider of professional home nursing and caregiver services in Nagpur. Founded with a vision to bring hospital-grade care to the comfort of your home, we deliver compassionate, reliable, and affordable healthcare support.</p>
+                <p class="reveal reveal-delay-2">Our team consists of trained nurses, patient care assistants, and physiotherapists who are background-verified and experienced in handling a wide range of medical and non-medical needs.</p>
+                <div class="stats-row">
+                    <div class="stat-box reveal reveal-delay-1">
+                        <div class="stat-num">500+</div>
+                        <div class="stat-lbl">Happy Families</div>
+                    </div>
+                    <div class="stat-box reveal reveal-delay-2">
+                        <div class="stat-num">98%</div>
+                        <div class="stat-lbl">Satisfaction</div>
+                    </div>
+                    <div class="stat-box reveal reveal-delay-3">
+                        <div class="stat-num">24/7</div>
+                        <div class="stat-lbl">Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+    <div class="container">
+        <div class="text-center">
+            <div class="section-label reveal">Our Services</div>
+            <h2 class="section-title reveal reveal-delay-1">Comprehensive Care Solutions</h2>
+            <p class="section-sub reveal reveal-delay-2">Professional, personalised care services designed to support recovery, independence, and quality of life.</p>
+        </div>
+        <div class="services-grid" id="servicesContainer"></div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="why-section">
+    <div class="container">
+        <div class="text-center">
+            <div class="section-label reveal" style="color:var(--teal);">Why Careonix</div>
+            <h2 class="section-title reveal reveal-delay-1">Why Families Trust Us</h2>
+            <p class="section-sub reveal reveal-delay-2" style="color:rgba(255,255,255,0.6);">We go beyond basic care with verified professionals, fast response times, and transparent pricing.</p>
+        </div>
+        <div class="why-grid">
+            <div class="why-card reveal reveal-delay-1">
+                <div class="why-icon"><i class="fas fa-user-shield"></i></div>
+                <h3>Background Verified</h3>
+                <p>Every caregiver undergoes thorough police verification and credential checks.</p>
+            </div>
+            <div class="why-card reveal reveal-delay-2">
+                <div class="why-icon"><i class="fas fa-exchange-alt"></i></div>
+                <h3>Quick Replacement</h3>
+                <p>Staff replacement within 24 hours if you're not satisfied — no questions asked.</p>
+            </div>
+            <div class="why-card reveal reveal-delay-1">
+                <div class="why-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h3>Certified & Trained</h3>
+                <p>All nurses and assistants hold valid certifications with regular skill upgrades.</p>
+            </div>
+            <div class="why-card reveal reveal-delay-2">
+                <div class="why-icon"><i class="fas fa-headset"></i></div>
+                <h3>24/7 Support</h3>
+                <p>Our support team is available round the clock for any emergency or query.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing" class="pricing-section">
+    <div class="container">
+        <div class="text-center">
+            <div class="section-label reveal">Pricing</div>
+            <h2 class="section-title reveal reveal-delay-1">Transparent Pricing Plans</h2>
+            <p class="section-sub reveal reveal-delay-2">Affordable, clear pricing with no hidden charges. Pay only for what your loved one needs.</p>
+        </div>
+        <div class="pricing-flex" id="pricingGrid"></div>
+        <div class="custom-note reveal">
+            <i class="fas fa-calendar-alt"></i>
+            <span>Customised monthly plans available based on patient condition — free consultation included.</span>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials" class="testimonials-section">
+    <div class="container">
+        <div class="text-center">
+            <div class="section-label reveal">Testimonials</div>
+            <h2 class="section-title reveal reveal-delay-1">What Our Families Say</h2>
+        </div>
+        <div class="swiper testimonialSwiper" style="margin-top:3rem; padding-bottom:50px;">
+            <div class="swiper-wrapper" id="testimonialsWrapper"></div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact-section">
+    <div class="container">
+        <div class="contact-wrapper reveal">
+            <div class="contact-info">
+                <div class="section-label">Get in Touch</div>
+                <h2>Let's Talk About Your Care Needs</h2>
+                <p>We're here to help you find the perfect care solution for your loved ones. Reach out anytime.</p>
+                <div class="c-detail">
+                    <div class="c-icon"><i class="fas fa-phone-alt"></i></div>
+                    <div>
+                        <strong>Phone / WhatsApp</strong>
+                        <a href="tel:+918446832705">+91 8446832705</a>
+                    </div>
+                </div>
+                <div class="c-detail">
+                    <div class="c-icon"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <strong>Email</strong>
+                        <a href="mailto:careonixservices@gmail.com">careonixservices@gmail.com</a>
+                    </div>
+                </div>
+                <div class="c-detail">
+                    <div class="c-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <strong>Location</strong>
+                        <span>Nagpur, Maharashtra, India</span>
+                    </div>
+                </div>
+                <div class="c-detail">
+                    <div class="c-icon"><i class="fas fa-clock"></i></div>
+                    <div>
+                        <strong>Availability</strong>
+                        <span>24/7 — Emergency Support Always On</span>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3>Request a Callback</h3>
+                <form id="leadForm">
+                    <div class="form-group">
+                        <input type="text" id="leadName" placeholder="Full Name *" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="leadPhone" placeholder="Phone Number *" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="leadRequirement" placeholder="Describe your requirement (patient condition, service type, duration…)" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Send Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">Care<span>onix</span></div>
+                <p class="footer-desc">Strength in Care. Trust In Service. Professional, compassionate home nursing in Nagpur — trusted by 500+ families since day one.</p>
+                <div class="social-row">
+                    <a href="https://wa.me/918446832705" target="_blank" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+                    <a href="mailto:careonixservices@gmail.com" class="social-btn"><i class="fas fa-envelope"></i></a>
+                    <a href=" https://www.facebook.com/profile.php?id=61572166209291" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                    <a href=" https://www.instagram.com/careonix.india/" class="social-btn"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#services">Services</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#testimonials">Reviews</a>
+                <a href="#contact">Contact</a>
+                <a href="/admin" style="color:var(--teal);"><i class="fas fa-lock"></i> Admin Panel</a>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="#services">Personal Care Assistance</a>
+                <a href="#services">Elderly Companion Care</a>
+                <a href="#services">24/7 Critical Nursing</a>
+                <a href="#services">Physiotherapy at Home</a>
+                <a href="#services">Post-Surgery Care</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p><i class="fas fa-phone-alt"></i> <a href="tel:+918446832705" style="color:rgba(255,255,255,0.5);">+91 8446832705</a></p>
+                <p style="margin-top:8px;"><i class="fas fa-envelope"></i> careonixservices@gmail.com</p>
+                <p style="margin-top:8px;"><i class="fas fa-map-marker-alt"></i> Nagpur, Maharashtra</p>
+                <p style="margin-top:8px;"><i class="fas fa-check-circle"></i> Background verified staff</p>
+                <p style="margin-top:8px;"><i class="fas fa-check-circle"></i> Affordable & transparent</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Careonix Services · All Rights Reserved</p>
+            <p>Designed with <i class="fas fa-heart" style="color:var(--teal);"></i> for your loved ones</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Floating Buttons -->
+<div class="fab-group">
+    <a href="tel:+918446832705" class="fab fab-call" title="Call Us">
+        <i class="fas fa-phone-alt"></i>
+    </a>
+    <a href="https://wa.me/918446832705?text=Hello%20Careonix" class="fab fab-wa" target="_blank" title="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+</div>
+
+<!-- Quick Booking Modal -->
+<div class="modal" id="bookingModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>Quick Booking</h3>
+            <button class="modal-close" id="closeModal"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="modalLeadForm">
+            <div class="form-group"><input type="text" id="modalName" placeholder="Full Name *" required></div>
+            <div class="form-group"><input type="tel" id="modalPhone" placeholder="Phone Number *" required></div>
+            <div class="form-group"><textarea id="modalReq" placeholder="Service type / requirement" rows="3"></textarea></div>
+            <button type="submit" class="btn-primary"><i class="fas fa-calendar-check"></i> Submit Booking</button>
+        </form>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i> Inquiry sent! We'll contact you soon.</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    // Preloader
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            const pre = document.getElementById('preloader');
+            if(pre) { pre.style.opacity = '0'; setTimeout(() => pre.remove(), 600); }
+        }, 1300);
+    });
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Mobile menu
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const menuIcon = document.getElementById('menuIcon');
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+        menuIcon.className = navLinks.classList.contains('open') ? 'fas fa-times' : 'fas fa-bars';
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => { navLinks.classList.remove('open'); menuIcon.className = 'fas fa-bars'; });
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }});
+    }, { threshold: 0.12 });
+    reveals.forEach(r => obs.observe(r));
+
+    function escapeHtml(str) {
+        if(!str) return '';
+        return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[m]);
+    }
+
+    async function loadContent() {
+        try {
+            const res = await fetch('/api/dynamic-content');
+            const data = await res.json();
+
+            // Slider
+            const sliderWrapper = document.getElementById('sliderWrapper');
+            if(sliderWrapper && data.slides.length) {
+                sliderWrapper.innerHTML = data.slides.map(s => `
+                    <div class="swiper-slide" style="background-image:url('${s.image_url}'); background-size:cover; background-position:center;">
+                        <div class="slide-overlay"></div>
+                        <div class="slide-content">
+                            <div class="slide-badge"><i class="fas fa-shield-alt"></i> Nagpur's Trusted Home Care</div>
+                            <h1>${escapeHtml(s.title)}</h1>
+                            <p>${escapeHtml(s.description)}</p>
+                            <div class="slide-actions">
+                                <a href="${s.button_link}" class="slide-btn-primary"><i class="fas fa-calendar-check"></i> ${escapeHtml(s.button_text)}</a>
+                                <a href="#about" class="slide-btn-outline">Learn More</a>
+                            </div>
+                        </div>
+                    </div>`).join('');
+                new Swiper('.heroSwiper', { loop: true, autoplay: { delay: 5500, disableOnInteraction: false }, pagination: { el: '.swiper-pagination', clickable: true }, navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' }, effect: 'fade', fadeEffect: { crossFade: true } });
+            }
+
+            // Services
+            const icons = ['fa-hand-holding-heart','fa-heart','fa-procedures','fa-walking','fa-syringe','fa-stethoscope'];
+            document.getElementById('servicesContainer').innerHTML = data.services.map((s, i) => `
+                <div class="service-card reveal" style="transition-delay:${i*0.08}s">
+                    <div class="svc-icon"><i class="fas ${s.icon || icons[i % icons.length]}"></i></div>
+                    <h3>${escapeHtml(s.title)}</h3>
+                    <p>${escapeHtml(s.description)}</p>
+                </div>`).join('');
+            document.querySelectorAll('.service-card.reveal').forEach(r => obs.observe(r));
+
+            // Pricing
+            const groups = {};
+            data.pricing.forEach(p => { if(!groups[p.category]) groups[p.category] = []; groups[p.category].push(p); });
+            const catNames = { basic: 'Basic PCA', advanced: 'Advanced PCA', nursing: 'Nursing Care' };
+            const featured = { advanced: true };
+            document.getElementById('pricingGrid').innerHTML = Object.entries(groups).map(([cat, plans]) => `
+                <div class="pricing-card ${featured[cat] ? 'featured' : ''} reveal">
+                    ${featured[cat] ? '<div class="pc-ribbon">POPULAR</div>' : ''}
+                    <div class="pc-cat">${catNames[cat] || cat}</div>
+                    <h3>${catNames[cat] || cat}</h3>
+                    ${plans.map(p => `<div class="price-item"><strong>${escapeHtml(p.duration)}</strong> — <span>₹${p.price.toLocaleString()}</span><small>${escapeHtml(p.features)}</small></div>`).join('')}
+                </div>`).join('');
+
+            // Testimonials
+            document.getElementById('testimonialsWrapper').innerHTML = data.testimonials.map(t => `
+                <div class="swiper-slide" style="height:auto;">
+                    <div class="testimonial-card">
+                        <div class="t-quote">"</div>
+                        <p>${escapeHtml(t.message)}</p>
+                        <div class="t-footer">
+                            <div class="t-author"><strong>${escapeHtml(t.name)}</strong><span>${escapeHtml(t.location)}</span></div>
+                            <div class="t-stars">${'★'.repeat(t.rating)}${'☆'.repeat(5 - t.rating)}</div>
+                        </div>
+                    </div>
+                </div>`).join('');
+            new Swiper('.testimonialSwiper', { loop: true, autoplay: { delay: 4500 }, pagination: { el: '.swiper-pagination', clickable: true }, slidesPerView: 1, spaceBetween: 24, breakpoints: { 768: { slidesPerView: 2 }, 1100: { slidesPerView: 3 } } });
+        } catch(e) { console.error('Content load error:', e); }
+    }
+
+    async function submitLead(data) {
+        return fetch('/submit-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).then(r => r.json());
+    }
+
+    function showToast() {
+        const t = document.getElementById('toast');
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 3500);
+    }
+
+    document.getElementById('leadForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const name = document.getElementById('leadName').value.trim();
+        const phone = document.getElementById('leadPhone').value.trim();
+        const requirement = document.getElementById('leadRequirement').value;
+        if(!name || !phone) return;
+        await submitLead({ name, phone, requirement, source: 'Contact Form' });
+        showToast(); e.target.reset();
+    });
+
+    document.getElementById('modalLeadForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const name = document.getElementById('modalName').value.trim();
+        const phone = document.getElementById('modalPhone').value.trim();
+        const requirement = document.getElementById('modalReq').value;
+        if(!name || !phone) return;
+        await submitLead({ name, phone, requirement, source: 'Quick Booking' });
+        showToast(); document.getElementById('bookingModal').classList.remove('open'); e.target.reset();
+    });
+
+    document.getElementById('bookNav').addEventListener('click', e => { e.preventDefault(); document.getElementById('bookingModal').classList.add('open'); });
+    document.getElementById('closeModal').addEventListener('click', () => document.getElementById('bookingModal').classList.remove('open'));
+    document.getElementById('bookingModal').addEventListener('click', e => { if(e.target === e.currentTarget) e.currentTarget.classList.remove('open'); });
+
+    loadContent();
+</script>
+</body>
+</html>

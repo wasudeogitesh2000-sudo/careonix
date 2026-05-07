@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Enquiries — Careonix Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root { --navy:#0B1F3A; --teal:#0EA5A0; --blue:#1362C6; --bg:#F0F4F9; --card:#fff; --text:#1A2B42; --muted:#64748B; --border:rgba(19,98,198,0.1); }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+        .topbar { background:var(--navy); padding:18px 40px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+        .brand { font-family:'Playfair Display',serif; font-size:1.5rem; color:#fff; }
+        .brand span { color:var(--teal); }
+        .nav-btns { display:flex; gap:10px; flex-wrap:wrap; }
+        .btn { display:inline-flex; align-items:center; gap:7px; padding:9px 20px; border-radius:12px; font-family:'DM Sans',sans-serif; font-size:0.85rem; font-weight:600; text-decoration:none; transition:all 0.2s; cursor:pointer; border:none; }
+        .btn-outline { background:rgba(255,255,255,0.1); color:#fff; border:1px solid rgba(255,255,255,0.2); }
+        .btn-outline:hover { background:rgba(255,255,255,0.2); }
+        .btn-teal { background:var(--teal); color:#fff; }
+        .btn-teal:hover { background:#0cbebc; }
+        .container { max-width:1280px; margin:0 auto; padding:32px 40px; }
+        .page-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:28px; flex-wrap:wrap; gap:12px; }
+        .page-header h1 { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--navy); }
+        .search-bar { display:flex; align-items:center; gap:8px; background:#fff; border:1.5px solid var(--border); border-radius:12px; padding:9px 16px; min-width:240px; }
+        .search-bar input { border:none; background:transparent; color:var(--text); font-family:'DM Sans',sans-serif; font-size:0.9rem; outline:none; flex:1; }
+        .search-bar i { color:var(--muted); }
+        .stats-row { display:flex; gap:16px; margin-bottom:24px; flex-wrap:wrap; }
+        .mini-stat { background:#fff; border-radius:14px; padding:16px 24px; border:1px solid var(--border); display:flex; align-items:center; gap:12px; }
+        .mini-stat i { font-size:1.3rem; color:var(--teal); }
+        .mini-stat strong { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--navy); }
+        .mini-stat span { font-size:0.8rem; color:var(--muted); display:block; }
+        .card { background:#fff; border-radius:20px; border:1px solid var(--border); overflow:hidden; box-shadow:0 4px 24px rgba(19,98,198,0.06); }
+        .table-wrap { overflow-x:auto; }
+        table { width:100%; border-collapse:collapse; }
+        thead th { padding:14px 16px; font-size:0.73rem; font-weight:700; text-transform:uppercase; letter-spacing:0.8px; color:var(--muted); background:var(--bg); text-align:left; white-space:nowrap; }
+        tbody td { padding:14px 16px; font-size:0.88rem; border-top:1px solid var(--border); color:var(--text); }
+        tbody tr:hover { background:#F7F9FC; }
+        .badge { display:inline-flex; align-items:center; gap:5px; padding:4px 12px; border-radius:20px; font-size:0.73rem; font-weight:700; }
+        .badge-teal { background:rgba(14,165,160,0.1); color:var(--teal); }
+        .badge-gold { background:rgba(245,158,11,0.1); color:#F59E0B; }
+        .empty { padding:60px; text-align:center; color:var(--muted); }
+        .empty i { font-size:3rem; display:block; margin-bottom:12px; opacity:0.3; }
+        @media (max-width:600px) { .container { padding:20px; } .topbar { padding:14px 20px; } }
+    </style>
+</head>
+<body>
+<div class="topbar">
+    <div class="brand">Care<span>onix</span> <span style="font-size:0.8rem;color:rgba(255,255,255,0.4);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:8px;">Admin</span></div>
+    <div class="nav-btns">
+        <a href="/admin" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Dashboard</a>
+        <a href="/" target="_blank" class="btn btn-outline"><i class="fas fa-globe"></i> Website</a>
+        <a href="/admin/logout" class="btn btn-teal"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="page-header">
+        <h1>Customer Enquiries</h1>
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search by name or phone…" oninput="filterLeads()">
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+        {% set total = leads|length %}
+        <div class="mini-stat"><i class="fas fa-users"></i><div><strong>{{ total }}</strong><span>Total Enquiries</span></div></div>
+        <div class="mini-stat"><i class="fas fa-calendar-check"></i><div><strong id="todayCount">–</strong><span>Today</span></div></div>
+        <div class="mini-stat"><i class="fas fa-bolt"></i><div><strong>{{ leads|selectattr(4,'equalto','Quick Booking')|list|length }}</strong><span>Quick Bookings</span></div></div>
+        <div class="mini-stat"><i class="fas fa-envelope"></i><div><strong>{{ leads|selectattr(4,'equalto','Contact Form')|list|length }}</strong><span>Contact Forms</span></div></div>
+    </div>
+
+    <div class="card">
+        <div class="table-wrap">
+            <table id="leadsTable">
+                <thead>
+                    <tr><th>#</th><th>Name</th><th>Phone</th><th>Requirement</th><th>Source</th><th>Date &amp; Time</th></tr>
+                </thead>
+                <tbody id="leadsBody">
+                {% for lead in leads %}
+                <tr>
+                    <td style="color:var(--muted);">{{ loop.index }}</td>
+                    <td><strong>{{ lead[1] }}</strong></td>
+                    <td><a href="tel:{{ lead[2] }}" style="color:var(--teal);text-decoration:none;">{{ lead[2] }}</a></td>
+                    <td style="max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ lead[3] or '—' }}</td>
+                    <td>
+                        {% if lead[4] == 'Quick Booking' %}
+                            <span class="badge badge-gold"><i class="fas fa-bolt"></i> Quick Booking</span>
+                        {% else %}
+                            <span class="badge badge-teal"><i class="fas fa-envelope"></i> Contact Form</span>
+                        {% endif %}
+                    </td>
+                    <td style="color:var(--muted);font-size:0.82rem;">{{ lead[5] }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6"><div class="empty"><i class="fas fa-inbox"></i>No enquiries yet. They'll appear here when visitors submit the form.</div></td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Today count
+    const today = new Date().toISOString().slice(0,10);
+    const rows = document.querySelectorAll('#leadsBody tr[class!=""]');
+    let todayCount = 0;
+    document.querySelectorAll('#leadsBody td:last-child').forEach(td => {
+        if(td.textContent.trim().startsWith(today)) todayCount++;
+    });
+    document.getElementById('todayCount').textContent = todayCount;
+
+    // Filter
+    function filterLeads() {
+        const q = document.getElementById('searchInput').value.toLowerCase();
+        document.querySelectorAll('#leadsBody tr').forEach(row => {
+            const text = row.textContent.toLowerCase();
+            row.style.display = text.includes(q) ? '' : 'none';
+        });
+    }
+</script>
+</body>
+</html>
